@@ -1,0 +1,84 @@
+import { motion } from 'framer-motion'
+import { Award, Braces, GraduationCap, MapPin, Terminal } from 'lucide-react'
+import { credentials, experience, profile, skillGroups } from '../data/portfolioData'
+import SectionHeading from './SectionHeading'
+
+const credentialIcons = {
+  degree: GraduationCap,
+  award: Award,
+  code: Braces,
+  terminal: Terminal,
+} as const
+
+export default function SkillsAndExperience() {
+  return (
+    <section className="experience-section section-space" id="experience">
+      <div className="page-shell">
+        <SectionHeading
+          label="THE FOUNDATION"
+          title="Built on curiosity."
+          description="A practical toolkit, meaningful team experience, and a habit of learning that never really stops."
+        />
+        <div className="foundation-grid">
+          <motion.div
+            className="foundation-card skills-card"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="foundation-card-heading"><span className="small-icon"><Braces size={17} /></span><div><h3>Tools I work with</h3><p>My everyday building blocks</p></div></div>
+            <div className="skill-groups">
+              {skillGroups.map((group) => (
+                <div className="skill-group" key={group.category}>
+                  <h4>{group.category}</h4>
+                  <div className="skill-pills">{group.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+          <motion.div
+            className="foundation-card journey-card"
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.08 }}
+          >
+            <div className="foundation-card-heading"><span className="small-icon"><MapPin size={17} /></span><div><h3>Where I&apos;ve been</h3><p>Experience that shaped my craft</p></div></div>
+            <div className="timeline">
+              {experience.map((item) => (
+                <div className="timeline-item" key={item.company}>
+                  <span className={item.current ? 'timeline-dot timeline-dot-active' : 'timeline-dot'} />
+                  <div className="timeline-title-row"><h4>{item.role}</h4>{item.current && <span className="current-label">CURRENT</span>}</div>
+                  <p className="timeline-company">{item.company}</p>
+                  <p className="timeline-detail">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+            <div className="location-strip"><MapPin size={14} /> Based in {profile.location}</div>
+          </motion.div>
+        </div>
+        <motion.div
+          className="credentials-panel"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="credentials-intro"><span className="small-icon"><Award size={17} /></span><div><h3>Learning in motion</h3><p>Formal study, focused courses, and hands-on practice.</p></div></div>
+          <div className="credential-grid">
+            {credentials.map((credential) => {
+              const CredentialIcon = credentialIcons[credential.icon]
+              return (
+                <div className="credential-item" key={credential.title}>
+                  <span className="credential-icon"><CredentialIcon size={17} /></span>
+                  <div><h4>{credential.title}</h4><p>{credential.issuer}</p></div>
+                </div>
+              )
+            })}
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
