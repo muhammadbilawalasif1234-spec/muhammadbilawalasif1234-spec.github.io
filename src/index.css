@@ -61,6 +61,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid #67e8f9; outline-offs
 .brand-monogram { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 9px; background: var(--ink); color: white; font-size: 19px; line-height: 1; font-weight: 650; letter-spacing: -1.5px; }
 .brand-name { font-size: 14px; font-weight: 700; letter-spacing: -.5px; }
 .brand-name span { color: #64748b; font-weight: 500; }
+.profile-photo { display: block; flex: 0 0 auto; overflow: hidden; }
+.profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.profile-photo-fallback { display: grid; width: 100%; height: 100%; place-items: center; color: #a5f3fc; background: linear-gradient(145deg, #1d3850, #122237); font-weight: 700; letter-spacing: -.5px; }
+.profile-photo-avatar { width: 36px; height: 36px; border: 1px solid rgba(103,232,249,.42); border-radius: 50%; box-shadow: 0 0 14px rgba(34,211,238,.12); }
+.profile-photo-avatar .profile-photo-fallback { font-size: 10px; }
 .desktop-nav { display: flex; align-items: center; gap: 38px; margin-left: 80px; }
 .desktop-nav a { color: #64748b; font-size: 12px; font-weight: 550; transition: color .18s ease; }
 .desktop-nav a:hover { color: var(--blue); }
@@ -83,6 +88,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid #67e8f9; outline-offs
 .hero-role strong { color: var(--ink); font-weight: 650; }
 .role-period { color: #94a3b8; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.copy-email-control { position: relative; display: inline-flex; }
+.copy-email-toast {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 6px 9px;
+  border: 1px solid rgba(103,232,249,.25);
+  border-radius: 6px;
+  color: #dffbff;
+  background: #102133;
+  box-shadow: 0 7px 20px rgba(0,0,0,.24);
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.copy-email-toast:not(:empty) { opacity: 1; transform: translate(-50%, 0); }
 .button { min-height: 43px; display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 0 16px; border: 1px solid transparent; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600; transition: background .2s ease, color .2s ease, border .2s ease, transform .2s ease, box-shadow .2s ease; }
 .button:hover { transform: translateY(-2px); }
 .button-primary { color: white; background: var(--blue); box-shadow: 0 3px 8px rgba(37,99,235,.16); }
@@ -232,6 +258,27 @@ button:focus-visible, a:focus-visible { outline: 2px solid #67e8f9; outline-offs
 .project-link svg:last-child { margin-left: 1px; color: #94a3b8; }
 
 .experience-section { border-block: 1px solid #eff2f6; background: #fbfcfe; }
+.foundation-intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 28px; }
+.foundation-intro .section-heading { flex: 1 1 auto; }
+.profile-portrait-card {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 40px;
+  padding: 9px 13px 9px 9px;
+  border: 1px solid rgba(103,232,249,.2);
+  border-radius: 13px;
+  background: linear-gradient(145deg, rgba(17,26,43,.9), rgba(12,19,32,.8));
+  box-shadow: 0 0 22px rgba(34,211,238,.07), inset 0 1px rgba(255,255,255,.025);
+  backdrop-filter: blur(12px);
+}
+.profile-photo-portrait { width: 76px; height: 76px; border: 1px solid rgba(148,163,184,.24); border-radius: 10px; }
+.profile-photo-portrait .profile-photo-fallback { font-size: 19px; }
+.profile-portrait-card figcaption { display: grid; gap: 4px; }
+.profile-portrait-card figcaption > span { color: #67e8f9; font-size: 7px; font-weight: 700; letter-spacing: 1px; }
+.profile-portrait-card figcaption strong { color: #e8eefb; font-size: 11px; }
+.profile-portrait-card figcaption small { color: #8998ae; font-size: 9px; }
 .foundation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .foundation-card { min-height: 345px; padding: 25px 26px; border: 1px solid var(--line); border-radius: 11px; background: white; }
 .foundation-card-heading, .credentials-intro { display: flex; align-items: center; gap: 11px; }
@@ -257,6 +304,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid #67e8f9; outline-offs
 .credentials-panel { display: grid; grid-template-columns: .72fr 1.28fr; align-items: center; gap: 28px; margin-top: 18px; padding: 23px 26px; border: 1px solid var(--line); border-radius: 11px; background: white; }
 .credential-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 20px; }
 .credential-item { display: flex; align-items: center; gap: 9px; }
+.credential-copy { min-width: 0; }
+.credential-verify { display: inline-flex; align-items: center; justify-self: start; width: fit-content; padding: 4px 6px; border: 1px solid transparent; border-radius: 5px; color: #67e8f9; font-size: 8px; font-weight: 600; line-height: 1.2; transition: color .18s ease, border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.credential-verify:hover { border-color: rgba(103,232,249,.28); color: #cffafe; background: rgba(8,145,178,.14); box-shadow: 0 0 14px rgba(34,211,238,.1); transform: translateY(-1px); }
 .credential-icon { width: 30px; height: 30px; display: grid; flex: 0 0 auto; place-items: center; border-radius: 8px; color: #64748b; background: #f1f5f9; }
 .credential-item h4 { margin: 0; color: #334155; font-size: 9px; font-weight: 650; }
 .credential-item p { margin-top: 4px; color: #94a3b8; font-size: 8px; }
@@ -300,6 +350,7 @@ a.repo-card:hover { border-color: #bfdbfe; box-shadow: 0 9px 25px rgba(15,23,42,
 .footer-cta { min-height: 240px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .footer-cta h2 { margin: 15px 0 0; color: var(--ink); font-size: 37px; line-height: 1.12; letter-spacing: -1.7px; }
 .footer-cta h2 span { color: var(--blue); }
+.footer-cta-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 9px; }
 .footer-contact-button { min-height: 45px; }
 .footer-bottom { min-height: 72px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #e8edf3; }
 .footer-brand .brand-monogram { width: 28px; height: 28px; font-size: 17px; }
@@ -350,6 +401,9 @@ a.repo-card:hover { border-color: #bfdbfe; box-shadow: 0 9px 25px rgba(15,23,42,
   .showcase-copy h2 { font-size: 37px; }
   .showcase-preview { min-height: 410px; }
   .section-heading { margin-bottom: 28px; }
+  .foundation-intro { align-items: flex-start; flex-direction: column; gap: 0; }
+  .foundation-intro .section-heading { margin-bottom: 18px; }
+  .profile-portrait-card { margin-bottom: 26px; }
   .section-heading h2 { font-size: 31px; letter-spacing: -1.3px; }
   .section-heading > p { font-size: 12px; }
   .project-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -370,6 +424,7 @@ a.repo-card:hover { border-color: #bfdbfe; box-shadow: 0 9px 25px rgba(15,23,42,
   .repo-meta > span { font-size: 7px; }
   .footer-cta { min-height: 0; align-items: flex-start; flex-direction: column; justify-content: center; padding-block: 53px; gap: 23px; }
   .footer-cta h2 { font-size: 33px; }
+  .footer-cta-actions { justify-content: flex-start; }
 }
 @media (max-width: 380px) {
   .page-shell { width: calc(100% - 32px); }
@@ -847,6 +902,27 @@ body, .site-header, .showcase-section, .projects-section, .experience-section, .
 .location-strip { border-color: rgba(148,163,184,.13); color: #8998ae; }
 .credential-icon { color: #a5f3fc; background: rgba(8,145,178,.12); }
 .credential-item h4 { color: #dce6f5; }
+.credential-grid { align-items: stretch; gap: 8px; }
+.credential-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  gap: 3px 9px;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 1px solid rgba(148,163,184,.12);
+  border-radius: 8px;
+  background: rgba(15,23,42,.35);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.credential-item:hover { border-color: rgba(103,232,249,.24); background: rgba(15,23,42,.58); transform: translateY(-1px); }
+.credential-icon { grid-column: 1; grid-row: 1 / span 2; width: 28px; height: 28px; }
+.credential-copy { grid-column: 2; grid-row: 1; }
+.credential-item h4 { font-size: 9px; line-height: 1.35; }
+.credential-item p { margin-top: 2px; font-size: 8px; }
+.credential-verify { grid-column: 2; grid-row: 2; }
+.footer-cta-actions .copy-email-control { align-self: center; }
 .github-section { background: transparent; }
 .repo-card { color: #aab8cb; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .repo-card-heading, .repo-card-heading svg:last-child, .repo-meta svg { color: #8c9bb2; }

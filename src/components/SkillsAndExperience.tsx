@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Award, Braces, GraduationCap, MapPin, Terminal } from 'lucide-react'
 import { credentials, experience, profile, skillGroups } from '../data/portfolioData'
+import ProfilePhoto from './ProfilePhoto'
 import SectionHeading from './SectionHeading'
 
 const credentialIcons = {
@@ -14,11 +15,27 @@ export default function SkillsAndExperience() {
   return (
     <section className="experience-section section-space" id="experience">
       <div className="page-shell">
-        <SectionHeading
-          label="THE FOUNDATION"
-          title="Built on curiosity."
-          description="A practical toolkit, meaningful team experience, and a habit of learning that never really stops."
-        />
+        <div className="foundation-intro">
+          <SectionHeading
+            label="THE FOUNDATION"
+            title="Built on curiosity."
+            description="A practical toolkit, meaningful team experience, and a habit of learning that never really stops."
+          />
+          <motion.figure
+            className="profile-portrait-card"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.45 }}
+          >
+            <ProfilePhoto className="profile-photo-portrait" alt={`Portrait of ${profile.name}`} />
+            <figcaption>
+              <span>MEET THE BUILDER</span>
+              <strong>{profile.name}</strong>
+              <small>Mobile engineer · Lahore</small>
+            </figcaption>
+          </motion.figure>
+        </div>
         <div className="foundation-grid">
           <motion.div
             className="foundation-card skills-card"
@@ -70,10 +87,21 @@ export default function SkillsAndExperience() {
             {credentials.map((credential) => {
               const CredentialIcon = credentialIcons[credential.icon]
               return (
-                <div className="credential-item" key={credential.title}>
+                <article className="credential-item" key={credential.title}>
                   <span className="credential-icon"><CredentialIcon size={17} /></span>
-                  <div><h4>{credential.title}</h4><p>{credential.issuer}</p></div>
-                </div>
+                  <div className="credential-copy"><h4>{credential.title}</h4><p>{credential.issuer}</p></div>
+                  {credential.verificationUrl && (
+                    <a
+                      className="credential-verify"
+                      href={credential.verificationUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Verify ${credential.title} credential (opens in a new tab)`}
+                    >
+                      Verify Credential ↗
+                    </a>
+                  )}
+                </article>
               )
             })}
           </div>

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
+import ProfilePhoto from './ProfilePhoto'
 
 const links = [
   { label: 'Work', href: '#work' },
@@ -19,6 +20,7 @@ export default function Navbar() {
         <a className="brand-mark" href="#home" aria-label="Bilawal Asif, home">
           <span className="brand-monogram">b.</span>
           <span className="brand-name">bilawal<span>asif</span></span>
+          <ProfilePhoto className="profile-photo-avatar" />
         </a>
         <div className="desktop-nav">
           {links.map((link) => <a key={link.href} href={link.href}>{link.label}</a>)}

@@ -1,23 +1,9 @@
-import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Check, Copy, GitBranch, Link, Mail, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download, GitBranch, Link, Mail, MapPin } from 'lucide-react'
 import { profile } from '../data/portfolioData'
+import CopyEmailButton from './CopyEmailButton'
 
 export default function Hero() {
-  const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-
-  const copyContactLink = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.linkedin)
-      setCopyStatus('copied')
-      window.setTimeout(() => setCopyStatus('idle'), 2000)
-    } catch (error) {
-      console.error('Unable to copy LinkedIn contact link:', error)
-      setCopyStatus('failed')
-      window.setTimeout(() => setCopyStatus('idle'), 2500)
-    }
-  }
-
   return (
     <section className="hero-section page-shell" id="home">
       <div className="hero-grid">
@@ -42,10 +28,10 @@ export default function Hero() {
             <a className="button button-primary" href="#work">
               Explore my work <ArrowDown size={16} />
             </a>
-            <button className="button button-secondary copy-button" type="button" onClick={copyContactLink}>
-              {copyStatus === 'copied' ? <Check size={16} /> : <Copy size={15} />}
-              {copyStatus === 'copied' ? 'Link copied' : copyStatus === 'failed' ? 'Copy unavailable' : 'Copy LinkedIn'}
-            </button>
+            <a className="button button-secondary" href="/Muhammad_Bilawal_Asif_CV.pdf" download="Muhammad_Bilawal_Asif_CV.pdf">
+              <Download size={16} /> Download CV
+            </a>
+            <CopyEmailButton />
           </div>
           <div className="hero-socials">
             <a href={profile.github} target="_blank" rel="noreferrer">

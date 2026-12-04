@@ -26,6 +26,7 @@ export interface Credential {
   title: string
   issuer: string
   icon: 'degree' | 'award' | 'code' | 'terminal'
+  verificationUrl?: string
 }
 
 export const profile = {
@@ -104,7 +105,29 @@ export const experience: ExperienceItem[] = [
 
 export const credentials: Credential[] = [
   { title: "Bachelor's Degree", issuer: 'Higher education', icon: 'degree' },
-  { title: '12+ Coursera certificates', issuer: 'Including Google AI & Python', icon: 'award' },
-  { title: 'Full-Stack Certification', issuer: 'DigiSkills', icon: 'code' },
+  {
+    title: 'Google AI Professional Certificate',
+    issuer: 'Google · Coursera',
+    icon: 'award',
+    verificationUrl: 'https://coursera.org/verify/DZKQFRZH5ZA9',
+  },
+  {
+    title: 'Google Prompting Essentials',
+    issuer: 'Google · Coursera',
+    icon: 'award',
+    verificationUrl: 'https://coursera.org/verify/VYAGY65BJB9C',
+  },
+  {
+    title: 'Full-Stack Development',
+    issuer: 'DigiSkills.pk',
+    icon: 'code',
+    verificationUrl: 'https://lms.digiskills.pk/',
+  },
+  {
+    title: 'Mobile App Development',
+    issuer: 'DigiSkills.pk',
+    icon: 'code',
+    verificationUrl: 'https://lms.digiskills.pk/',
+  },
   { title: 'IT Bootcamp', issuer: 'PSEB', icon: 'terminal' },
 ]
