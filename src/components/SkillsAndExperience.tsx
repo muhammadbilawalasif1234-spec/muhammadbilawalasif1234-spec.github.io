@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Award, Braces, GraduationCap, MapPin } from 'lucide-react'
+import { ArrowUpRight, Award, Braces, GraduationCap, MapPin } from 'lucide-react'
 import { credentials, education, experience, profile, skillGroups } from '../data/portfolioData'
 import CopyCredentialIdButton from './CopyCredentialIdButton'
 import ProfilePhoto from './ProfilePhoto'
@@ -79,7 +79,16 @@ export default function SkillsAndExperience() {
           transition={{ duration: 0.5 }}
         >
           <div className="credentials-topline">
-            <div className="credentials-intro"><span className="small-icon"><Award size={17} /></span><div><h3>Learning in motion</h3><p>Verified certifications and focused professional learning.</p></div></div>
+            <div className="credentials-intro">
+              <span className="small-icon"><Award size={17} /></span>
+              <div className="credentials-intro-copy">
+                <div className="credentials-title-row">
+                  <h3>Learning in motion</h3>
+                  <span className="credentials-count-badge">12+ Verified Credentials</span>
+                </div>
+                <p>Verified certifications and focused professional learning.</p>
+              </div>
+            </div>
             <article className="education-card">
               <span className="education-icon"><GraduationCap size={18} /></span>
               <div>
@@ -101,20 +110,36 @@ export default function SkillsAndExperience() {
                   <p className="credential-issued">Issued {credential.issued}</p>
                   <div className="credential-id-row">
                     <span className="credential-id">ID: {credential.credentialId}</span>
+                  </div>
+                  <div className="credential-actions">
+                    <a
+                      className="credential-verify"
+                      href={credential.verificationUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Verify ${credential.title} credential (opens in a new tab)`}
+                    >
+                      Verify Credential ↗
+                    </a>
                     {credential.copyId && <CopyCredentialIdButton credentialId={credential.credentialId} />}
                   </div>
-                  <a
-                    className="credential-verify"
-                    href={credential.verificationUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Verify ${credential.title} credential (opens in a new tab)`}
-                  >
-                    Verify Credential ↗
-                  </a>
                 </article>
               )
             })}
+          </div>
+          <div className="credential-archive-banner">
+            <div>
+              <h4>12+ Verified Certifications in AI, Full-Stack &amp; Mobile Engineering</h4>
+              <p>Showcasing 6 core credentials above — view the complete archive across Google, Coursera, DigiSkills.pk, and LinkedIn.</p>
+            </div>
+            <a
+              className="button button-secondary credential-archive-link"
+              href="https://www.linkedin.com/in/muhammadbilawalasif/details/certifications/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View All 12+ on LinkedIn <ArrowUpRight size={14} />
+            </a>
           </div>
         </motion.div>
       </div>
