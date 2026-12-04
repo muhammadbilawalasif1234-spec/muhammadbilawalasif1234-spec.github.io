@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, GitBranch, Link } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, GitBranch, Link, Mail } from 'lucide-react'
 import { profile } from '../data/portfolioData'
 
 export default function Footer() {
@@ -17,6 +17,7 @@ export default function Footer() {
           <div className="footer-links">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><GitBranch size={17} /></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Link size={17} /></a>
+            <a href={`mailto:${profile.email}`} aria-label="Email"><Mail size={17} /></a>
             <a href="#home" aria-label="Back to top"><ArrowUp size={17} /></a>
           </div>
         </div>

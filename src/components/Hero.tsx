@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Check, Copy, GitBranch, Link, MapPin } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Copy, GitBranch, Link, Mail, MapPin } from 'lucide-react'
 import { profile } from '../data/portfolioData'
 
 export default function Hero() {
@@ -53,6 +53,9 @@ export default function Hero() {
             </a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">
               <Link size={17} /> LinkedIn <ArrowUpRight size={13} />
+            </a>
+            <a href={`mailto:${profile.email}`}>
+              <Mail size={17} /> Email <ArrowUpRight size={13} />
             </a>
             <span className="hero-location"><MapPin size={15} /> Lahore, Pakistan</span>
           </div>

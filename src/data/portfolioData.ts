@@ -7,6 +7,7 @@ export interface Project {
   github: string
   number: string
   accent: 'blue' | 'violet'
+  mediaKey: 'AI-ChatBotApp' | 'Spendly'
 }
 
 export interface SkillGroup {
@@ -33,6 +34,7 @@ export const profile = {
   location: 'Lahore, Pakistan',
   github: 'https://github.com/muhammadbilawalasif1234-spec',
   linkedin: 'https://www.linkedin.com/in/muhammadbilawasif',
+  email: 'muhammadbilawalasif1234@gmail.com',
   website: 'https://muhammadbilawalasif1234-spec.github.io',
 }
 
@@ -51,6 +53,7 @@ export const projects: Project[] = [
     github: `${profile.github}/AI-ChatBotApp`,
     number: '01',
     accent: 'blue',
+    mediaKey: 'AI-ChatBotApp',
   },
   {
     name: 'Spendly',
@@ -66,6 +69,7 @@ export const projects: Project[] = [
     github: `${profile.github}/ExpenseTrackerApp`,
     number: '02',
     accent: 'violet',
+    mediaKey: 'Spendly',
   },
 ]
 

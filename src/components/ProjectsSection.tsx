@@ -1,9 +1,34 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, GitBranch, Layers3 } from 'lucide-react'
+import { Check, Layers3 } from 'lucide-react'
+import type { PointerEvent } from 'react'
 import { projects } from '../data/portfolioData'
+import ProjectMediaShowcase from './ProjectMediaShowcase'
+import ProjectActionLinks from './ProjectActionLinks'
+import { projectCaseStudies } from '../data/projects'
+import { projectMedia } from '../data/projectMedia'
+import type { ProjectCaseStudyId } from '../data/projects'
 import SectionHeading from './SectionHeading'
 
-export default function ProjectsSection() {
+interface ProjectsSectionProps {
+  onOpenCaseStudy: (projectId: ProjectCaseStudyId) => void
+}
+
+function updateProjectSpotlight(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse') return
+
+  const bounds = event.currentTarget.getBoundingClientRect()
+  const x = ((event.clientX - bounds.left) / bounds.width) * 100
+  const y = ((event.clientY - bounds.top) / bounds.height) * 100
+  event.currentTarget.style.setProperty('--spotlight-x', `${x}%`)
+  event.currentTarget.style.setProperty('--spotlight-y', `${y}%`)
+}
+
+function resetProjectSpotlight(event: PointerEvent<HTMLElement>) {
+  event.currentTarget.style.removeProperty('--spotlight-x')
+  event.currentTarget.style.removeProperty('--spotlight-y')
+}
+
+export default function ProjectsSection({ onOpenCaseStudy }: ProjectsSectionProps) {
   return (
     <section className="projects-section section-space" id="work">
       <div className="page-shell">
@@ -17,6 +42,8 @@ export default function ProjectsSection() {
             <motion.article
               className={`project-card project-${project.accent}`}
               key={project.name}
+              onPointerMove={updateProjectSpotlight}
+              onPointerLeave={resetProjectSpotlight}
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.18 }}
@@ -27,25 +54,7 @@ export default function ProjectsSection() {
                 <span className="project-number">{project.number} / 02</span>
                 <span className="project-mark"><Layers3 size={18} /></span>
               </div>
-              <div className="project-preview">
-                {project.accent === 'blue' ? (
-                  <div className="ai-preview">
-                    <div className="ai-preview-glow" />
-                    <div className="ai-orb">✳</div>
-                    <span className="ai-preview-label">YOUR AI, YOUR WAY</span>
-                    <div className="ai-preview-bubbles"><i /><i /><i /></div>
-                    <span className="ai-preview-caption">A little more possible.</span>
-                  </div>
-                ) : (
-                  <div className="spend-preview">
-                    <div className="spend-topline"><span>MONTHLY OVERVIEW</span><span>•••</span></div>
-                    <div className="spend-total">Rs 84,250<span>.00</span></div>
-                    <span className="spend-change">↗ 12.8% this month</span>
-                    <div className="spend-graph">{[28, 43, 36, 67, 45, 80, 57, 92, 63, 76, 51, 72].map((height, i) => <i key={i} style={{ height: `${height}%` }} />)}</div>
-                    <div className="spend-bottom"><span>Balance at a glance</span><span>›</span></div>
-                  </div>
-                )}
-              </div>
+              <ProjectMediaShowcase projectName={project.name} media={projectMedia[project.mediaKey]} compact />
               <div className="project-content">
                 <span className="project-eyebrow">{project.eyebrow}</span>
                 <h3>{project.name}</h3>
@@ -56,9 +65,11 @@ export default function ProjectsSection() {
                 <div className="project-tags">
                   {project.stack.map((technology) => <span key={technology}>{technology}</span>)}
                 </div>
-                <a className="project-link" href={project.github} target="_blank" rel="noreferrer">
-                  <GitBranch size={16} /> View on GitHub <ArrowUpRight size={15} />
-                </a>
+                <ProjectActionLinks
+                  compact
+                  caseStudy={projectCaseStudies[project.mediaKey]}
+                  onOpenCaseStudy={onOpenCaseStudy}
+                />
               </div>
             </motion.article>
           ))}
