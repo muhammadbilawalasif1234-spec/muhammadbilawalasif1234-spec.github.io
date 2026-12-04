@@ -1,15 +1,11 @@
 import { motion } from 'framer-motion'
-import { Award, Braces, GraduationCap, MapPin, Terminal } from 'lucide-react'
-import { credentials, experience, profile, skillGroups } from '../data/portfolioData'
+import { Award, Braces, GraduationCap, MapPin } from 'lucide-react'
+import { credentials, education, experience, profile, skillGroups } from '../data/portfolioData'
+import CopyCredentialIdButton from './CopyCredentialIdButton'
 import ProfilePhoto from './ProfilePhoto'
 import SectionHeading from './SectionHeading'
 
-const credentialIcons = {
-  degree: GraduationCap,
-  award: Award,
-  code: Braces,
-  terminal: Terminal,
-} as const
+const credentialIcons = { award: Award, code: Braces } as const
 
 export default function SkillsAndExperience() {
   return (
@@ -82,25 +78,40 @@ export default function SkillsAndExperience() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5 }}
         >
-          <div className="credentials-intro"><span className="small-icon"><Award size={17} /></span><div><h3>Learning in motion</h3><p>Formal study, focused courses, and hands-on practice.</p></div></div>
+          <div className="credentials-topline">
+            <div className="credentials-intro"><span className="small-icon"><Award size={17} /></span><div><h3>Learning in motion</h3><p>Verified certifications and focused professional learning.</p></div></div>
+            <article className="education-card">
+              <span className="education-icon"><GraduationCap size={18} /></span>
+              <div>
+                <span className="education-label">EDUCATION</span>
+                <h4>{education.degree}</h4>
+                <p>{education.institution} · {education.location}</p>
+              </div>
+            </article>
+          </div>
           <div className="credential-grid">
             {credentials.map((credential) => {
               const CredentialIcon = credentialIcons[credential.icon]
               return (
                 <article className="credential-item" key={credential.title}>
-                  <span className="credential-icon"><CredentialIcon size={17} /></span>
-                  <div className="credential-copy"><h4>{credential.title}</h4><p>{credential.issuer}</p></div>
-                  {credential.verificationUrl && (
-                    <a
-                      className="credential-verify"
-                      href={credential.verificationUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Verify ${credential.title} credential (opens in a new tab)`}
-                    >
-                      Verify Credential ↗
-                    </a>
-                  )}
+                  <div className="credential-heading">
+                    <span className="credential-icon"><CredentialIcon size={16} /></span>
+                    <div className="credential-copy"><h4>{credential.title}</h4><p>{credential.issuer}</p></div>
+                  </div>
+                  <p className="credential-issued">Issued {credential.issued}</p>
+                  <div className="credential-id-row">
+                    <span className="credential-id">ID: {credential.credentialId}</span>
+                    {credential.copyId && <CopyCredentialIdButton credentialId={credential.credentialId} />}
+                  </div>
+                  <a
+                    className="credential-verify"
+                    href={credential.verificationUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Verify ${credential.title} credential (opens in a new tab)`}
+                  >
+                    Verify Credential ↗
+                  </a>
                 </article>
               )
             })}

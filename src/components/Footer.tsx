@@ -1,5 +1,5 @@
 import { ArrowUp, ArrowUpRight, Download, GitBranch, Link, Mail } from 'lucide-react'
-import { profile } from '../data/portfolioData'
+import { cvUrl, profile } from '../data/portfolioData'
 import CopyEmailButton from './CopyEmailButton'
 
 export default function Footer() {
@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="footer-cta">
           <div><span className="eyebrow"><span className="eyebrow-dot" /> HAVE A GOOD IDEA?</span><h2>Let&apos;s make it<br /><span>work beautifully.</span></h2></div>
           <div className="footer-cta-actions">
-            <a className="button button-secondary footer-contact-button" href="/Muhammad_Bilawal_Asif_CV.pdf" download="Muhammad_Bilawal_Asif_CV.pdf">
+            <a className="button button-secondary footer-contact-button" href={cvUrl} download="Muhammad_Bilawal_Asif_CV.pdf">
               <Download size={16} /> Download CV
             </a>
             <CopyEmailButton />

@@ -15,7 +15,8 @@ interface GitHubRepo {
   updated_at: string
 }
 
-const endpoint = `${profile.github.replace('github.com/', 'api.github.com/users/')}/repos?sort=updated&per_page=6`
+const profileReadmeRepo = 'muhammadbilawalasif1234-spec'
+const endpoint = `${profile.github.replace('github.com/', 'api.github.com/users/')}/repos?sort=updated&per_page=7`
 
 function isGitHubRepo(value: unknown): value is GitHubRepo {
   if (typeof value !== 'object' || value === null) return false
@@ -55,7 +56,7 @@ export default function LiveGitHubRepos() {
         if (!Array.isArray(data) || !data.every(isGitHubRepo)) {
           throw new Error('GitHub returned an unexpected repository list.')
         }
-        setRepos(data)
+        setRepos(data.filter((repo) => repo.name !== profileReadmeRepo))
       } catch (fetchError) {
         if (fetchError instanceof DOMException && fetchError.name === 'AbortError') return
         setError(fetchError instanceof Error ? fetchError.message : 'Unable to load repositories.')

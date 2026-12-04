@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Download, GitBranch, Link, Mail, MapPin } from 'lucide-react'
-import { profile } from '../data/portfolioData'
+import { cvUrl, profile } from '../data/portfolioData'
 import CopyEmailButton from './CopyEmailButton'
 
 export default function Hero() {
@@ -28,7 +28,7 @@ export default function Hero() {
             <a className="button button-primary" href="#work">
               Explore my work <ArrowDown size={16} />
             </a>
-            <a className="button button-secondary" href="/Muhammad_Bilawal_Asif_CV.pdf" download="Muhammad_Bilawal_Asif_CV.pdf">
+            <a className="button button-secondary" href={cvUrl} download="Muhammad_Bilawal_Asif_CV.pdf">
               <Download size={16} /> Download CV
             </a>
             <CopyEmailButton />

@@ -25,8 +25,17 @@ export interface ExperienceItem {
 export interface Credential {
   title: string
   issuer: string
-  icon: 'degree' | 'award' | 'code' | 'terminal'
-  verificationUrl?: string
+  icon: 'award' | 'code'
+  issued: string
+  credentialId: string
+  verificationUrl: string
+  copyId?: boolean
+}
+
+export interface Education {
+  degree: string
+  institution: string
+  location: string
 }
 
 export const profile = {
@@ -37,6 +46,14 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/muhammadbilawasif',
   email: 'muhammadbilawalasif1234@gmail.com',
   website: 'https://muhammadbilawalasif1234-spec.github.io',
+}
+
+export const cvUrl = `${import.meta.env.BASE_URL}Muhammad_Bilawal_Asif_CV.pdf`
+
+export const education: Education = {
+  degree: 'Bachelor of Science in Computer Science (BSCS)',
+  institution: 'Hajvery University',
+  location: 'Lahore',
 }
 
 export const projects: Project[] = [
@@ -104,30 +121,54 @@ export const experience: ExperienceItem[] = [
 ]
 
 export const credentials: Credential[] = [
-  { title: "Bachelor's Degree", issuer: 'Higher education', icon: 'degree' },
   {
     title: 'Google AI Professional Certificate',
     issuer: 'Google · Coursera',
     icon: 'award',
-    verificationUrl: 'https://coursera.org/verify/DZKQFRZH5ZA9',
+    issued: 'Nov 2026',
+    credentialId: 'DZKQFRZH5ZA9',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/DZKQFRZH5ZA9',
   },
   {
-    title: 'Google Prompting Essentials',
+    title: 'Google Prompting Essentials Specialization',
     issuer: 'Google · Coursera',
     icon: 'award',
-    verificationUrl: 'https://coursera.org/verify/VYAGY65BJB9C',
+    issued: 'Nov 2026',
+    credentialId: 'VYAGY65BJB9C',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/specialization/VYAGY65BJB9C',
   },
   {
-    title: 'Full-Stack Development',
-    issuer: 'DigiSkills.pk',
+    title: 'Create Your First Python Program',
+    issuer: 'University of Science and Technology (UST) · Coursera',
     icon: 'code',
-    verificationUrl: 'https://lms.digiskills.pk/',
+    issued: 'Nov 2026',
+    credentialId: 'REI2SDACQHB8',
+    verificationUrl: 'https://www.coursera.org/account/accomplishments/verify/REI2SDACQHB8',
   },
   {
-    title: 'Mobile App Development',
+    title: 'Full Stack Development with MERN',
     issuer: 'DigiSkills.pk',
     icon: 'code',
-    verificationUrl: 'https://lms.digiskills.pk/',
+    issued: 'Nov 2026',
+    credentialId: 'HDHRZFDMK',
+    verificationUrl: 'https://digiskills.pk/verify',
+    copyId: true,
   },
-  { title: 'IT Bootcamp', issuer: 'PSEB', icon: 'terminal' },
+  {
+    title: 'Mobile Game and App Development',
+    issuer: 'DigiSkills.pk',
+    icon: 'code',
+    issued: 'Nov 2026',
+    credentialId: 'EJB766UMK',
+    verificationUrl: 'https://digiskills.pk/verify',
+    copyId: true,
+  },
+  {
+    title: 'Google Ads AI-Powered Performance Certification',
+    issuer: 'Google Skillshop',
+    icon: 'award',
+    issued: 'Nov 2026',
+    credentialId: '199925945',
+    verificationUrl: 'https://www.linkedin.com/in/muhammadbilawalasif/details/certifications/',
+  },
 ]
