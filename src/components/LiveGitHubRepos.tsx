@@ -15,8 +15,13 @@ interface GitHubRepo {
   updated_at: string
 }
 
-const profileReadmeRepo = 'muhammadbilawalasif1234-spec'
-const endpoint = `${profile.github.replace('github.com/', 'api.github.com/users/')}/repos?sort=updated&per_page=7`
+const excludedRepositories = new Set(['muhammadbilawalasif1234-spec', 'Personal-Profile'])
+const featuredRepositoryOrder = new Map([
+  ['muhammadbilawalasif1234-spec.github.io', 0],
+  ['ExpenseTrackerApp', 1],
+  ['AI-ChatBotApp', 2],
+])
+const endpoint = `${profile.github.replace('github.com/', 'api.github.com/users/')}/repos?sort=updated&per_page=100`
 
 function isGitHubRepo(value: unknown): value is GitHubRepo {
   if (typeof value !== 'object' || value === null) return false
@@ -56,7 +61,13 @@ export default function LiveGitHubRepos() {
         if (!Array.isArray(data) || !data.every(isGitHubRepo)) {
           throw new Error('GitHub returned an unexpected repository list.')
         }
-        setRepos(data.filter((repo) => repo.name !== profileReadmeRepo))
+        setRepos(
+          data
+            .filter((repo) => !excludedRepositories.has(repo.name) && featuredRepositoryOrder.has(repo.name))
+            .sort((left, right) => (
+              (featuredRepositoryOrder.get(left.name) ?? 0) - (featuredRepositoryOrder.get(right.name) ?? 0)
+            )),
+        )
       } catch (fetchError) {
         if (fetchError instanceof DOMException && fetchError.name === 'AbortError') return
         setError(fetchError instanceof Error ? fetchError.message : 'Unable to load repositories.')

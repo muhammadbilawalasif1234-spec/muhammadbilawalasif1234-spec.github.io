@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowDown, ArrowUpRight, Download, GitBranch, Link, Mail, MapPin } from 'lucide-react'
+import spendlyDashboard from '../assets/spendly/homescreen.png'
 import { cvUrl, profile } from '../data/portfolioData'
 import CopyEmailButton from './CopyEmailButton'
 
@@ -59,24 +60,12 @@ export default function Hero() {
           <div className="visual-cross cross-two">+</div>
           <div className="floating-label label-top"><span className="label-icon">✳</span> Thoughtful by design</div>
           <div className="hero-device">
-            <div className="device-notch" />
-            <div className="device-status"><span>9:41</span><span>●●●  ▰</span></div>
-            <div className="device-greeting">Good morning, Bilawal <span>✦</span></div>
-            <div className="device-balance-label">TOTAL BALANCE</div>
-            <div className="device-balance">Rs 84,250<span>.00</span></div>
-            <div className="device-chart">
-              <div className="chart-labels"><span>Spending overview</span><span>↗ 12.8%</span></div>
-              <div className="chart-bars">
-                {[35, 54, 42, 72, 48, 86, 62, 100, 70, 88, 59, 78].map((height, index) => (
-                  <i key={index} style={{ height: `${height}%` }} className={index === 7 ? 'bar-active' : ''} />
-                ))}
-              </div>
-              <div className="chart-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
-            </div>
-            <div className="device-transactions-title">Recent activity <span>See all</span></div>
-            <div className="device-transaction"><span className="transaction-icon coffee">☕</span><span><b>Morning coffee</b><small>Today, 9:12 AM</small></span><strong>− Rs 480</strong></div>
-            <div className="device-transaction"><span className="transaction-icon ride">↗</span><span><b>Ride to work</b><small>Today, 8:30 AM</small></span><strong>− Rs 920</strong></div>
-            <div className="device-tabbar"><span className="tab-selected">▦</span><span>◷</span><span>＋</span><span>◎</span></div>
+            <img
+              className="hero-device-screen"
+              src={spendlyDashboard}
+              alt="Spendly dashboard showing the app's recent transactions"
+              decoding="async"
+            />
           </div>
           <div className="floating-label label-bottom"><span className="status-live" /> React Native · Expo</div>
         </motion.div>
