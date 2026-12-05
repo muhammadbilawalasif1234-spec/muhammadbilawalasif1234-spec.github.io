@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import profilePhoto from '../assets/profile.jpeg'
 
 interface ProfilePhotoProps {
   className: string
@@ -14,7 +15,7 @@ export default function ProfilePhoto({ className, alt = '' }: ProfilePhotoProps)
         <span className="profile-photo-fallback" aria-hidden="true">BA</span>
       ) : (
         <img
-          src={`${import.meta.env.BASE_URL}assets/profile.jpeg`}
+          src={profilePhoto}
           alt={alt}
           decoding="async"
           onError={() => setUnavailable(true)}
