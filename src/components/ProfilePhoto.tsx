@@ -14,7 +14,7 @@ export default function ProfilePhoto({ className, alt = '' }: ProfilePhotoProps)
         <span className="profile-photo-fallback" aria-hidden="true">BA</span>
       ) : (
         <img
-          src={`${import.meta.env.BASE_URL}assets/profile.jpg`}
+          src={`${import.meta.env.BASE_URL}assets/profile.jpeg`}
           alt={alt}
           decoding="async"
           onError={() => setUnavailable(true)}
