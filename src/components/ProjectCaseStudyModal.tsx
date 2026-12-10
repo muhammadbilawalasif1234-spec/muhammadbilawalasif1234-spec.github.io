@@ -137,12 +137,12 @@ export default function ProjectCaseStudyModal({
           <footer className="case-study-footer">
             <div className="case-study-footer-copy">
               <span className="case-study-section-label">TAKE A CLOSER LOOK</span>
-              <h3>Try the app or explore the code.</h3>
+              <h3>{caseStudy.githubUrl || caseStudy.apkDownloadUrl ? 'Try the app or explore the code.' : 'Project in active development.'}</h3>
             </div>
             <div className="case-study-links">
-              <a className="button button-secondary" href={caseStudy.githubUrl} target="_blank" rel="noreferrer">
+              {caseStudy.githubUrl && <a className="button button-secondary" href={caseStudy.githubUrl} target="_blank" rel="noreferrer">
                 <GitBranch size={15} /> GitHub <ArrowUpRight size={14} />
-              </a>
+              </a>}
               {caseStudy.apkDownloadUrl && (
                 <a className="button button-apk" href={caseStudy.apkDownloadUrl} target="_blank" rel="noreferrer">
                   <Download size={15} /> Download APK <small>{caseStudy.apkSize}</small> <ArrowUpRight size={14} />

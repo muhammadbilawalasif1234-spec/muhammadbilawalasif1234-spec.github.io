@@ -1,6 +1,6 @@
 import { profile } from './portfolioData'
 
-export type ProjectCaseStudyId = 'AI-ChatBotApp' | 'Spendly'
+export type ProjectCaseStudyId = 'AI-ChatBotApp' | 'Spendly' | 'IV-Editor'
 
 export type ArchitectureLayer = 'experience' | 'state' | 'service' | 'data'
 
@@ -26,13 +26,32 @@ export interface ProjectCaseStudy {
   architectureFlow: ArchitectureFlowNode[]
   engineeringHighlights: EngineeringHighlight[]
   techStack: string[]
-  githubUrl: string
+  githubUrl?: string
   apkSize: string
   apkDownloadUrl?: string
   expoPreviewUrl?: string
 }
 
-export const projectCaseStudies = {
+export const projectCaseStudies: Record<ProjectCaseStudyId, ProjectCaseStudy> = {
+  'IV-Editor': {
+    id: 'IV-Editor', name: 'I&V Editor', eyebrow: 'AI · NATIVE MEDIA · AR',
+    problemStatement: 'Creative editing often requires switching between separate photo, video and AI tools.',
+    productVision: 'Bring essential creative workflows together in a mobile-first editing studio with clear controls and responsive feedback.',
+    solutionOverview: 'An Android-first React Native project in active development, combining photo and video editing interfaces with native media processing and AI-assisted workflows. Release stability and AR permission handling are still being validated.',
+    architectureFlow: [
+      { title: 'React Native UI', description: 'Photo, video and camera screens with editing controls.', layer: 'experience' },
+      { title: 'Editing workflow', description: 'Selection, adjustments, model readiness and processing feedback.', layer: 'state' },
+      { title: 'Native processing', description: 'Android media integrations, FFmpeg, ONNX Runtime and camera tooling.', layer: 'service' },
+      { title: 'Media output', description: 'Local media selection, editing results and export workflows.', layer: 'data' },
+    ],
+    engineeringHighlights: [
+      { title: 'Native media integration', challenge: 'Complex media operations need more than a JavaScript-only interface.', solution: 'Integrate native Android processing with React Native editing screens.' },
+      { title: 'AI model readiness', challenge: 'Large model downloads can interrupt the creative flow.', solution: 'Design automatic model acquisition and explicit readiness and progress states.' },
+      { title: 'Camera and release reliability', challenge: 'Permissions and optimized release builds require device-level testing.', solution: 'Validate camera permission handling and diagnose startup behavior separately from debug builds.' },
+    ],
+    techStack: ['React Native CLI', 'TypeScript', 'Android', 'ONNX Runtime', 'FFmpeg', 'CameraX', 'AdMob'],
+    apkSize: '',
+  },
   'AI-ChatBotApp': {
     id: 'AI-ChatBotApp',
     name: 'AI-ChatBotApp',

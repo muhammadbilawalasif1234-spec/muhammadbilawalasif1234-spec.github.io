@@ -5,6 +5,7 @@ import ProfilePhoto from './ProfilePhoto'
 
 const links = [
   { label: 'Work', href: '#work' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Experience', href: '#experience' },
   { label: 'GitHub', href: '#github' },
 ]

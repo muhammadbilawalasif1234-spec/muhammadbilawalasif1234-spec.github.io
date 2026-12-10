@@ -30,11 +30,11 @@ function resetProjectSpotlight(event: PointerEvent<HTMLElement>) {
 
 export default function ProjectsSection({ onOpenCaseStudy }: ProjectsSectionProps) {
   return (
-    <section className="projects-section section-space" id="work">
+    <section className="projects-section section-space" id="projects">
       <div className="page-shell">
         <SectionHeading
-          label="SELECTED WORK"
-          title="Apps built with intention."
+          label="02 / SELECTED WORK"
+          title="More products. Real problems."
           description="A closer look at the product thinking, engineering decisions, and details behind my recent work."
         />
         <div className="project-grid">
@@ -51,7 +51,7 @@ export default function ProjectsSection({ onOpenCaseStudy }: ProjectsSectionProp
               whileHover={{ y: -5, transition: { duration: 0.2 } }}
             >
               <div className="project-card-top">
-                <span className="project-number">{project.number} / 02</span>
+                <span className="project-number">{String(index + 2).padStart(2, '0')} / 03</span>
                 <span className="project-mark"><Layers3 size={18} /></span>
               </div>
               <ProjectMediaShowcase projectName={project.name} media={projectMedia[project.mediaKey]} compact />

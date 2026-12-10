@@ -1,3 +1,9 @@
+import ivHome from '../assets/IV Editor/home.png'
+import ivPhoto from '../assets/IV Editor/imageEditor.png'
+import ivVideo from '../assets/IV Editor/videoEditor.png'
+import ivCamera from '../assets/IV Editor/liveCamera.png'
+import ivSettings from '../assets/IV Editor/Settings.png'
+
 export interface ProjectImage {
   src: string
   label: string
@@ -190,7 +196,8 @@ function firstVideo(modules: Record<string, string>) {
   return Object.values(modules).sort()[0]
 }
 
-export const projectMedia: Record<'Spendly' | 'AI-ChatBotApp', ProjectMedia> = {
+export const projectMedia: Record<'Spendly' | 'AI-ChatBotApp' | 'IV-Editor', ProjectMedia> = {
+  'IV-Editor': { images: [ { src: ivHome, label: 'Home' }, { src: ivPhoto, label: 'Photo editor' }, { src: ivVideo, label: 'Video editor' }, { src: ivCamera, label: 'Live camera' }, { src: ivSettings, label: 'Settings' } ] },
   Spendly: {
     images: orderedImages(spendlyImageModules, spendlyOrder),
     videoSrc: firstVideo(spendlyVideoModules),

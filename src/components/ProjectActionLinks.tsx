@@ -34,9 +34,9 @@ export default function ProjectActionLinks({
       >
         <BookOpen size={15} /> Read Case Study
       </button>
-      <a className="button button-github" href={caseStudy.githubUrl} target="_blank" rel="noreferrer">
+      {caseStudy.githubUrl && <a className="button button-github" href={caseStudy.githubUrl} target="_blank" rel="noreferrer">
         <GitBranch size={15} /> View on GitHub <ArrowUpRight size={13} />
-      </a>
+      </a>}
     </div>
   )
 }
