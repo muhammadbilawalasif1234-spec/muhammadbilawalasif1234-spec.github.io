@@ -35,3 +35,12 @@ Create a production build with:
 ```bash
 npm run build
 ```
+
+## V3 premium interactive update
+- New profession-focused hero, active section navigation, reading progress and lightweight CSS motion.
+- I&V Editor screenshot tour, feature selectors, keyboard-operable enlarged screenshot gallery, architecture overview, shareable hash case study links (e.g. `/#case/IV-Editor`). These are screenshots, not a functioning editor simulation.
+- Five optimized WebP copies; original PNGs retained. Social sharing image and Person structured data.
+- Skills use local Font Awesome brand icons (license in `src/assets/tech/LICENSE.txt`) and labeled fallback marks. No dependency additions.
+- Employment start dates are from the included CV; verify current role details before publishing. No I&V demo video or before/after assets supplied.
+- Existing CSS for retained case study and GitHub components remains intentionally; V3 refinements are appended to portfolio-v2.css.
+- Run `npm ci`, `npm run build`, `npm run dev` and test navigation, project hash links, gallery, mobile layout, and social links before publishing.

@@ -1,8 +1,8 @@
-import ivHome from '../assets/IV Editor/home.png'
-import ivPhoto from '../assets/IV Editor/imageEditor.png'
-import ivVideo from '../assets/IV Editor/videoEditor.png'
-import ivCamera from '../assets/IV Editor/liveCamera.png'
-import ivSettings from '../assets/IV Editor/Settings.png'
+import ivHome from '../assets/IV Editor/home.webp'
+import ivPhoto from '../assets/IV Editor/imageEditor.webp'
+import ivVideo from '../assets/IV Editor/videoEditor.webp'
+import ivCamera from '../assets/IV Editor/liveCamera.webp'
+import ivSettings from '../assets/IV Editor/Settings.webp'
 
 export interface ProjectImage {
   src: string

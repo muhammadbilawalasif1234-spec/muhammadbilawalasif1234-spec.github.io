@@ -43,7 +43,7 @@ export const profile = {
   title: 'React Native & Full-Stack Mobile App Developer',
   location: 'Lahore, Pakistan',
   github: 'https://github.com/muhammadbilawalasif1234-spec',
-  linkedin: 'https://www.linkedin.com/in/muhammadbilawasif',
+  linkedin: 'https://www.linkedin.com/in/muhammadbilawalasif',
   email: 'muhammadbilawalasif1234@gmail.com',
   website: 'https://muhammadbilawalasif1234-spec.github.io',
 }
