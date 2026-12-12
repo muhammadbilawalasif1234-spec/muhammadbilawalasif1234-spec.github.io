@@ -20,6 +20,9 @@ const featuredRepositoryOrder = new Map([
   ['muhammadbilawalasif1234-spec.github.io', 0],
   ['ExpenseTrackerApp', 1],
   ['AI-ChatBotApp', 2],
+  ['IVEditor-Showcase', 3],
+  ['JavaScript-Learning', 4],
+  ['React-Native-Practice', 5],
 ])
 const endpoint = `${profile.github.replace('github.com/', 'api.github.com/users/')}/repos?sort=updated&per_page=100`
 
@@ -86,8 +89,8 @@ export default function LiveGitHubRepos() {
         <div className="github-section-top">
           <SectionHeading
             label="FROM THE WORKBENCH"
-            title="Open source, live."
-            description="A live look at what I have been building and exploring lately."
+            title="Public projects on GitHub."
+            description="Selected public repositories and learning projects, fetched directly from GitHub."
           />
           <a className="github-profile-link" href={profile.github} target="_blank" rel="noreferrer">
             <GitBranch size={16} /> Visit my GitHub <ArrowUpRight size={15} />
@@ -131,7 +134,7 @@ export default function LiveGitHubRepos() {
               >
                 <div className="repo-card-heading"><BookOpen size={17} /><ArrowUpRight size={15} /></div>
                 <h3>{repo.name}</h3>
-                <p>{repo.description || 'An open-source project by Bilawal Asif.'}</p>
+                <p>{repo.description || 'A public repository by Bilawal Asif.'}</p>
                 <div className="repo-meta">
                   <span>{repo.language && <><i className={`language-dot language-${repo.language.toLowerCase().replace(/[^a-z]/g, '')}`} />{repo.language}</>}</span>
                   <span><Star size={13} /> {repo.stargazers_count}</span>

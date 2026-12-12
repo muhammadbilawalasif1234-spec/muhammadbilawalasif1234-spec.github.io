@@ -10,10 +10,10 @@ export default function Hero() {
     <section className="page-shell studio-hero" id="home">
       <div className="studio-hero-grid">
         <motion.div className="studio-hero-copy" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}>
-          <div className="studio-identity"><ProfilePhoto className="studio-avatar" alt="Muhammad Bilawal Asif"/><div><strong>{profile.name}</strong><span>Mobile &amp; full-stack developer · Lahore, PK</span></div></div>
+          <div className="studio-identity"><ProfilePhoto className="studio-avatar" alt="Muhammad Bilawal Asif"/><div><strong>{profile.name}</strong><span>Junior React Native Developer · Lahore, PK</span></div></div>
           <p className="studio-availability"><span/> Open to meaningful opportunities</p>
           <h1>Building apps.<br/>Making AI <em>feel human.</em></h1>
-          <p className="studio-intro">I build thoughtful mobile products at the intersection of design, native engineering and artificial intelligence. From the first screen to the final build.</p>
+          <p className="studio-intro">I work on mobile UI and AI-assisted development, while strengthening independent programming skills.</p>
           <p className="studio-current">Currently at <strong>The Game Storm Studios</strong> · CMIT Program</p>
           <div className="studio-actions"><a className="button button-primary" href="#work">Explore my work <ArrowDown size={18}/></a><a className="button button-secondary" href={cvUrl} download><Download size={17}/> Download CV</a></div>
           <div className="studio-socials"><a href={profile.github} target="_blank" rel="noreferrer"><GitBranch size={16}/> GitHub <ArrowUpRight size={13}/></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Link size={16}/> LinkedIn <ArrowUpRight size={13}/></a><a href={`mailto:${profile.email}`}><Mail size={16}/> Email <ArrowUpRight size={13}/></a></div>

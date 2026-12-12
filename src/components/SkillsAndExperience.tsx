@@ -28,7 +28,7 @@ export default function SkillsAndExperience() {
             <figcaption>
               <span>MEET THE BUILDER</span>
               <strong>{profile.name}</strong>
-              <small>Mobile engineer · Lahore</small>
+              <small>Junior React Native Developer · Lahore</small>
             </figcaption>
           </motion.figure>
         </div>
@@ -84,9 +84,9 @@ export default function SkillsAndExperience() {
               <div className="credentials-intro-copy">
                 <div className="credentials-title-row">
                   <h3>Learning in motion</h3>
-                  <span className="credentials-count-badge">12+ Verified Credentials</span>
+                  <span className="credentials-count-badge">{credentials.length} listed credentials</span>
                 </div>
-                <p>Verified certifications and focused professional learning.</p>
+                <p>Listed certifications and focused professional learning.</p>
               </div>
             </div>
             <article className="education-card">
@@ -129,8 +129,8 @@ export default function SkillsAndExperience() {
           </div>
           <div className="credential-archive-banner">
             <div>
-              <h4>12+ Verified Certifications in AI, Full-Stack &amp; Mobile Engineering</h4>
-              <p>Showcasing 6 core credentials above — view the complete archive across Google, Coursera, DigiSkills.pk, and LinkedIn.</p>
+              <h4>Certifications &amp; professional training</h4>
+              <p>Explore the listed credentials and my LinkedIn certification archive.</p>
             </div>
             <a
               className="button button-secondary credential-archive-link"
@@ -138,7 +138,7 @@ export default function SkillsAndExperience() {
               target="_blank"
               rel="noreferrer"
             >
-              View All 12+ on LinkedIn <ArrowUpRight size={14} />
+              View certifications on LinkedIn <ArrowUpRight size={14} />
             </a>
           </div>
         </motion.div>

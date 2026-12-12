@@ -1,6 +1,6 @@
 # Muhammad Bilawal Asif - Portfolio
 
-Personal portfolio highlighting my mobile engineering work, experience, and open-source projects.
+Personal portfolio of a Junior React Native Developer, highlighting AI-assisted mobile projects, completed internship experience and ongoing programming practice.
 
 **Live site:** [muhammadbilawalasif1234-spec.github.io](https://muhammadbilawalasif1234-spec.github.io)
 
@@ -12,6 +12,10 @@ Personal portfolio highlighting my mobile engineering work, experience, and open
 - Framer Motion
 
 ## Featured apps
+
+### I&V Editor — AI Photo & Video Editor
+
+Android-first multimedia project in development/testing. Screenshot-based case study; no public source repository or APK is linked. Confirm permission to showcase company-owned materials before publishing.
 
 ### Spendly - Expense Tracker
 
@@ -41,6 +45,6 @@ npm run build
 - I&V Editor screenshot tour, feature selectors, keyboard-operable enlarged screenshot gallery, architecture overview, shareable hash case study links (e.g. `/#case/IV-Editor`). These are screenshots, not a functioning editor simulation.
 - Five optimized WebP copies; original PNGs retained. Social sharing image and Person structured data.
 - Skills use local Font Awesome brand icons (license in `src/assets/tech/LICENSE.txt`) and labeled fallback marks. No dependency additions.
-- Employment start dates are from the included CV; verify current role details before publishing. No I&V demo video or before/after assets supplied.
+- Career update: junior React Native positioning, completed internship, independent learning focus, weather project, and DigiSkills training. Existing DigiSkills credential IDs are retained from the supplied source; confirm them before publishing. Confirm internship dates and showcase permissions. No I&V demo video or before/after assets supplied.
 - Existing CSS for retained case study and GitHub components remains intentionally; V3 refinements are appended to portfolio-v2.css.
 - Run `npm ci`, `npm run build`, `npm run dev` and test navigation, project hash links, gallery, mobile layout, and social links before publishing.

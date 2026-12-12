@@ -82,6 +82,7 @@ export default function ProjectCaseStudyModal({
                 <span className="case-study-section-label">THE APPROACH</span>
                 <p>{caseStudy.solutionOverview}</p>
               </section>
+              <section className="case-study-summary-card"><span className="case-study-section-label">MY CONTRIBUTION</span><p>Mobile UI implementation, AI-assisted development and integration, testing and Android build workflows. The architecture below describes the project, not a claim of independent implementation.</p></section>
               <div className="case-study-stack" aria-label="Technology stack">
                 {caseStudy.techStack.map((technology) => <span key={technology}>{technology}</span>)}
               </div>
@@ -95,8 +96,8 @@ export default function ProjectCaseStudyModal({
           <section className="case-study-section">
             <div className="case-study-section-heading">
               <span className="case-study-section-label">UNDER THE HOOD</span>
-              <h3>System architecture</h3>
-              <p>How a user action moves through the product.</p>
+              <h3>Project architecture overview</h3>
+              <p>Conceptual overview of the project workflow.</p>
             </div>
             <ol className="architecture-flow">
               {caseStudy.architectureFlow.map((node, index) => (
@@ -118,7 +119,7 @@ export default function ProjectCaseStudyModal({
           <section className="case-study-section">
             <div className="case-study-section-heading">
               <span className="case-study-section-label">ENGINEERING DETAILS</span>
-              <h3>Decisions &amp; challenges</h3>
+              <h3>Project approaches &amp; challenges</h3>
             </div>
             <div className="case-study-challenges">
               {caseStudy.engineeringHighlights.map((highlight, index) => (
@@ -127,7 +128,7 @@ export default function ProjectCaseStudyModal({
                   <h4>{highlight.title}</h4>
                   <p className="challenge-label">Challenge</p>
                   <p>{highlight.challenge}</p>
-                  <p className="challenge-label">Solution</p>
+                  <p className="challenge-label">Approach</p>
                   <p>{highlight.solution}</p>
                 </article>
               ))}

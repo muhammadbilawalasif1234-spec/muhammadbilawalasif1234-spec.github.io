@@ -40,7 +40,7 @@ export interface Education {
 
 export const profile = {
   name: 'Muhammad Bilawal Asif',
-  title: 'React Native & Full-Stack Mobile App Developer',
+  title: 'Junior React Native Developer',
   location: 'Lahore, Pakistan',
   github: 'https://github.com/muhammadbilawalasif1234-spec',
   linkedin: 'https://www.linkedin.com/in/muhammadbilawalasif',
@@ -80,7 +80,7 @@ export const projects: Project[] = [
       'An expense tracking experience translated from Figma into a responsive, real-time mobile product.',
     stack: ['React Native', 'Expo', 'Firebase', 'TypeScript', 'Figma'],
     highlights: [
-      'Pixel-accurate UI implementation with reusable screen architecture',
+      'Figma-based screen implementation and reusable UI patterns',
       'Real-time Firebase data sync and custom onboarding flow',
       'Multi-currency upgrade prompts with considered modal interactions',
     ],
@@ -93,30 +93,29 @@ export const projects: Project[] = [
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: 'Mobile & frontend',
-    skills: ['React Native', 'Expo', 'TypeScript', 'JavaScript (ES6+)', 'Flutter', 'React'],
+    category: 'Mobile development exposure',
+    skills: ['React Native', 'Expo', 'React Native CLI', 'TypeScript', 'JavaScript (ES6+)'],
   },
   {
-    category: 'Backend, cloud & AI',
+    category: 'API & service exposure',
     skills: ['Firebase', 'Gemini API', 'REST APIs', 'Google Mobile Ads'],
   },
   {
-    category: 'Design & workflow',
+    category: 'Design & development tools',
     skills: ['Figma', 'Git', 'GitHub', 'VS Code', 'Android Studio'],
   },
 ]
 
 export const experience: ExperienceItem[] = [
   {
-    role: 'React Native Mobile App Developer',
+    role: 'Full-Stack App Development Intern',
     company: 'The Game Storm Studios',
-    detail: 'CMIT Program · Building polished cross-platform mobile experiences.',
-    current: true,
+    detail: 'Completed CMIT internship · Figma-to-code UI, AI-assisted feature implementation, testing and Android build troubleshooting.',
   },
   {
-    role: 'React Native & Full-Stack Mobile Developer Intern',
+    role: 'Full-Stack App Development Intern',
     company: 'Mobligate',
-    detail: 'Mobile development · Product UI, application features, and integrations.',
+    detail: 'Mobile development experience · Cross-platform UI, application features and third-party integrations.',
   },
 ]
 
